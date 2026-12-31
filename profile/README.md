@@ -1,19 +1,42 @@
 # Blackcube
 
-Open source packages for PHP, Node.js and Rust: a CMS, and the building blocks it is made of. Each block is published
-on its own and is usable without the CMS.
+Blackcube CMS is an open source CMS for developers, written in PHP. It is in its third generation — Yii 1.1 (2014),
+Yii2 (2020), Yii3 (2026). Its front office is also ported to Node.js (NestJS) and to Rust (axum): such a site is
+administered with the PHP admin panel. The building blocks the CMS is made of are published on their own and are
+usable without it.
 
 Website: [blackcube.io](https://www.blackcube.io)
 
+## In short
+
+- **Your application, your HTML.** The CMS stores and administers the content. It resolves a URL to a content and
+  calls a handler the developer writes: no theme, no template engine, no generated HTML.
+- **One database, three languages, measured.** The Node.js and Rust ports are for the front office only: the content
+  is administered with the PHP admin panel, and they read the database it writes. Their tests replay what the PHP
+  measured on that database: the measurements are in the repositories
+  ([rust-dcore](https://github.com/blackcubeio/rust-dcore/tree/main/tests/support),
+  [nodejs-dcore](https://github.com/blackcubeio/nodejs-dcore/tree/main/tests/support/fixtures),
+  [rust-hazeltree](https://github.com/blackcubeio/rust-hazeltree/tree/main/tests/support)).
+- **A tree without recursive queries.** Contents and tags are stored with Hazeltree, nested sets keyed by rational
+  numbers: a branch, the ancestors or the siblings of a node are read with one query, and a move renumbers the
+  following siblings and their descendants, where the node leaves and where it arrives — never the parents.
+- **Properties described by JSON Schema, not by attribute tables.** The schema describes the properties of a content
+  and validates them, and the admin panel builds its forms from it.
+- **Each page in HTML and in Markdown.** The routing serves `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`
+  and the Markdown version of each page, announced by a `Link` header; meta tags, Open Graph and JSON-LD come from
+  the content. What `llms.txt` lists is composed in the admin panel.
+- **Administered by people and by agents.** The admin panel, in PHP, has roles, permissions and passkey login; the
+  MCP server lets an AI agent create and edit content under the same permissions.
+- **A REST route served on Socket.IO.** The same code answers on both; the channel is the path template
+  (`get:/items/:id`), one per route whatever the number of resources.
+- **Documentation written for LLMs.** Each package ships a `llm-doc/` folder whose statements point to the lines of
+  `src/` that prove them.
+
 ## Blackcube CMS
 
-A CMS for developers. Contents and tags are stored in a tree (Hazeltree, nested sets on rational numbers), their
-properties are described by JSON Schemas, and the admin panel builds its forms from those schemas. The front office
-is the application's own: a content is routed to a handler the developer writes, and no HTML is generated on its
-behalf.
-
-The core is written in PHP. It is ported to Node.js and to Rust for the front office: the three read the same
-database.
+The core, the routing, the admin panel, the GraphQL API and the MCP server are written in PHP. Node.js and Rust have
+the front office only: a NestJS or an axum site reads the same database, and its content is administered with the PHP
+admin panel.
 
 | | PHP | Node.js | Rust |
 |---|---|---|---|
