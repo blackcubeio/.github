@@ -1,0 +1,88 @@
+# Blackcube
+
+Open source packages for PHP, Node.js and Rust: a CMS, and the building blocks it is made of. Each block is published
+on its own and is usable without the CMS.
+
+Website: [blackcube.io](https://www.blackcube.io)
+
+## Blackcube CMS
+
+A CMS for developers. Contents and tags are stored in a tree (Hazeltree, nested sets on rational numbers), their
+properties are described by JSON Schemas, and the admin panel builds its forms from those schemas. The front office
+is the application's own: a content is routed to a handler the developer writes, and no HTML is generated on its
+behalf.
+
+The core is written in PHP. It is ported to Node.js and to Rust for the front office: the three read the same
+database.
+
+| | PHP | Node.js | Rust |
+|---|---|---|---|
+| Core: models, tree, SEO | [dcore](https://github.com/blackcubeio/dcore) | [nodejs-dcore](https://github.com/blackcubeio/nodejs-dcore) | [rust-dcore](https://github.com/blackcubeio/rust-dcore) |
+| Routing of a content to its handler | [ssr](https://github.com/blackcubeio/ssr) | [nodejs-ssr](https://github.com/blackcubeio/nodejs-ssr) | [rust-ssr](https://github.com/blackcubeio/rust-ssr) |
+| Framework binding | Yii3, Slim and Laravel, in ssr | [nestjs-cms](https://github.com/blackcubeio/nestjs-cms) | [axum-cms](https://github.com/blackcubeio/axum-cms) |
+| Admin panel | [dboard](https://github.com/blackcubeio/dboard), [dboard-bridge](https://github.com/blackcubeio/dboard-bridge) for Slim and Laravel | | |
+| GraphQL API | [graphql](https://github.com/blackcubeio/graphql) | | |
+| MCP server | [mcp](https://github.com/blackcubeio/mcp) | | |
+| Starter | [Yii3](https://github.com/blackcubeio/starter), [Slim](https://github.com/blackcubeio/slim-starter), [Laravel](https://github.com/blackcubeio/laravel-starter) | [NestJS](https://github.com/blackcubeio/nestjs-starter) | [axum](https://github.com/blackcubeio/rust-starter) |
+
+To try it, start from a starter.
+
+## REST routes on Socket.IO
+
+A REST route written once is served on Socket.IO too, by the same code: same guards, same middlewares, same answers.
+The channel is the path template (`get:/items/:id`), so there is one channel per route, whatever the number of
+resources.
+
+| | |
+|---|---|
+| [nestjs-socketio-rest](https://github.com/blackcubeio/nestjs-socketio-rest) | the bridge for NestJS |
+| [axum-socketio-rest](https://github.com/blackcubeio/axum-socketio-rest) | the bridge for axum |
+| [aurelia-api](https://github.com/blackcubeio/aurelia-api) | the Aurelia 2 client: one call, sent over HTTP or over Socket.IO |
+
+## Building blocks
+
+The same block in each technology, with the same behaviour.
+
+| | PHP | Node.js | Rust |
+|---|---|---|---|
+| File provider: filesystems under aliases, local or S3, images | [fileprovider](https://github.com/blackcubeio/fileprovider) | [nodejs-fileprovider](https://github.com/blackcubeio/nodejs-fileprovider) | [rust-fileprovider](https://github.com/blackcubeio/rust-fileprovider) |
+| Uploads by chunks (Resumable.js, server side) | [resumable](https://github.com/blackcubeio/resumable) | [nodejs-resumablejs](https://github.com/blackcubeio/nodejs-resumablejs), [nestjs-resumablejs](https://github.com/blackcubeio/nestjs-resumablejs) | [rust-resumable](https://github.com/blackcubeio/rust-resumable), [axum-resumablejs](https://github.com/blackcubeio/axum-resumablejs) |
+| Proof of work captcha | [lockbot](https://github.com/blackcubeio/lockbot) | [nestjs-lockbot](https://github.com/blackcubeio/nestjs-lockbot) | [rust-lockbot](https://github.com/blackcubeio/rust-lockbot) |
+| Passkeys (WebAuthn) | [webauthn](https://github.com/blackcubeio/webauthn) | [nestjs-webauthn](https://github.com/blackcubeio/nestjs-webauthn) | [axum-webauthn](https://github.com/blackcubeio/axum-webauthn) |
+| One-time passwords (TOTP, RFC 6238) | [totp](https://github.com/blackcubeio/totp) | [nodejs-totp](https://github.com/blackcubeio/nodejs-totp) | [rust-totp](https://github.com/blackcubeio/rust-totp) |
+| Active record: scopes, Elastic, Hazeltree | [active-record](https://github.com/blackcubeio/active-record) | [nodejs-active-record](https://github.com/blackcubeio/nodejs-active-record), [nestjs-active-record](https://github.com/blackcubeio/nestjs-active-record) | [rust-hazeltree](https://github.com/blackcubeio/rust-hazeltree) (Hazeltree only) |
+| The values PHP gives, in another language | | [nodejs-php-compat](https://github.com/blackcubeio/nodejs-php-compat) | [rust-php-compat](https://github.com/blackcubeio/rust-php-compat) |
+
+Node.js only: [nodejs-query](https://github.com/blackcubeio/nodejs-query) (query builder for MySQL and MariaDB),
+[nestjs-mailjet](https://github.com/blackcubeio/nestjs-mailjet) (templated mail through Mailjet).
+
+## Front end: Aurelia 2
+
+| | |
+|---|---|
+| [aurelia-kit](https://github.com/blackcubeio/aurelia-kit) | custom attributes and services driven by the Bleet PHP widgets |
+| [aurelia-api](https://github.com/blackcubeio/aurelia-api) | request builder, codecs, HTTP and Socket.IO transports |
+| [aurelia-lockbot](https://github.com/blackcubeio/aurelia-lockbot), [nodejs-lockbot](https://github.com/blackcubeio/nodejs-lockbot) | the captcha in the browser, with and without Aurelia |
+| [aurelia-webauthn](https://github.com/blackcubeio/aurelia-webauthn) | passkey enrolment and sign-in |
+| [aurelia-bridge-resumablejs](https://github.com/blackcubeio/aurelia-bridge-resumablejs), [aurelia-bridge-quill](https://github.com/blackcubeio/aurelia-bridge-quill), [aurelia-bridge-jsoneditor](https://github.com/blackcubeio/aurelia-bridge-jsoneditor), [aurelia-bridge-prismjs](https://github.com/blackcubeio/aurelia-bridge-prismjs) | bridges to Resumable.js, Quill, JSONEditor and Prism |
+
+## PHP toolbox for Yii3
+
+| | |
+|---|---|
+| [bleet](https://github.com/blackcubeio/bleet) | UI kit: PHP widgets and their Aurelia 2 components |
+| [bridge-form](https://github.com/blackcubeio/bridge-form), [bridge-form-model](https://github.com/blackcubeio/bridge-form-model) | form fields in native HTML, and the bridge between a form model and an active record |
+| [html](https://github.com/blackcubeio/html), [icons](https://github.com/blackcubeio/icons), [assets](https://github.com/blackcubeio/assets) | HTML tags, icon sets, asset bundles on Vite and Webpack manifests |
+| [handler](https://github.com/blackcubeio/handler) | PSR-15 handler abstractions and pipeline |
+| [oauth2](https://github.com/blackcubeio/oauth2) | OAuth2 and JWT toolbox |
+| [injector](https://github.com/blackcubeio/injector), [magic-compose](https://github.com/blackcubeio/magic-compose), [proxy-middleware](https://github.com/blackcubeio/proxy-middleware) | container accessor, magic methods by attributes, trusted hosts with CIDR ranges |
+
+## Conventions
+
+- Packages are published on [Packagist](https://packagist.org/packages/blackcube/),
+  [npm](https://www.npmjs.com/org/blackcube) and [crates.io](https://crates.io/search?q=blackcube). A published
+  version is a tag of its repository.
+- Each package ships its documentation: `docs/` for developers, `llm-doc/` for LLMs.
+- Versions are `X.Y.Z`: `Z` fixes, `Y` adds without breaking, `X` may break.
+- `main` holds the published code, `devel` the next version.
+- License: BSD-3-Clause.
