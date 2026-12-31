@@ -10,7 +10,9 @@ Website: [blackcube.io](https://www.blackcube.io)
 ## In short
 
 - **Your application, your HTML.** The CMS stores and administers the content. It resolves a URL to a content and
-  calls a handler the developer writes: no theme, no template engine, no generated HTML.
+  calls a handler the developer writes: no theme, no template engine, no generated HTML. A handler is ordinary code
+  of the framework — a PSR-15 handler, a NestJS method, an axum function —, to which the CMS adds one attribute (PHP),
+  one decorator (NestJS) or one extractor (axum).
 - **One database, three languages, measured.** The Node.js and Rust ports are for the front office only: the content
   is administered with the PHP admin panel, and they read the database it writes. Their tests replay what the PHP
   measured on that database: the measurements are in the repositories
