@@ -77,6 +77,26 @@ Node.js only: [nodejs-query](https://github.com/blackcubeio/nodejs-query) (query
 | [oauth2](https://github.com/blackcubeio/oauth2) | OAuth2 and JWT toolbox |
 | [injector](https://github.com/blackcubeio/injector), [magic-compose](https://github.com/blackcubeio/magic-compose), [proxy-middleware](https://github.com/blackcubeio/proxy-middleware) | container accessor, magic methods by attributes, trusted hosts with CIDR ranges |
 
+## History
+
+Blackcube CMS has followed the Yii framework through its three generations, with the same author throughout.
+
+| Published | Framework | Repositories |
+|---|---|---|
+| 2014 | Yii 1.1, under the name Sweelix | [sweelix-yii1](https://github.com/pgaultier/sweelix-yii1), [admin-core](https://github.com/pgaultier/sweelix-yii1-admin-core), [admin-structure](https://github.com/pgaultier/sweelix-yii1-admin-structure), [admin-cloud](https://github.com/pgaultier/sweelix-yii1-admin-cloud), [admin-users](https://github.com/pgaultier/sweelix-yii1-admin-users) |
+| 2020 | Yii2 | [core](https://github.com/blackcubeio/core), [admin](https://github.com/blackcubeio/admin) |
+| 2026 | Yii3 | [dcore](https://github.com/blackcubeio/dcore), [dboard](https://github.com/blackcubeio/dboard) |
+
+Each generation was ported to the next framework, and two aims have not changed.
+
+- **Separation of concerns.** The data, the routing and the admin panel are separate packages: an application takes
+  the ones it needs, and its front office stays its own code.
+- **Reusable blocks.** What the CMS needs and an application may need too — files, images, uploads, authentication —
+  is published as a package of its own, usable without the CMS.
+
+The Yii2 generation had 55 published versions between 2020 and 2025. The front office of the Yii3 one is also ported
+to Node.js and to Rust.
+
 ## Conventions
 
 - Packages are published on [Packagist](https://packagist.org/packages/blackcube/),
