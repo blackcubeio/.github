@@ -23,7 +23,11 @@ Website: [blackcube.io](https://www.blackcube.io)
   numbers: a branch, the ancestors or the siblings of a node are read with one query, and a move renumbers the
   following siblings and their descendants, where the node leaves and where it arrives — never the parents.
 - **Properties described by JSON Schema, not by attribute tables.** The schema describes the properties of a content
-  and validates them, and the admin panel builds its forms from it.
+  and validates them, and the admin panel builds its forms from it. The values are stored in one JSON column of the
+  row, and are read, written and queried by name.
+- **A class for the admin panel, a class for the visitors.** A model reads every row; its entity
+  (`Models\Content`, `Entities\Content`) reads only what is publishable: active, within its dates, and, in a tree,
+  under ancestors that are too.
 - **Each page in HTML and in Markdown.** The routing serves `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`
   and the Markdown version of each page, announced by a `Link` header; meta tags, Open Graph and JSON-LD come from
   the content. What `llms.txt` lists is composed in the admin panel.
