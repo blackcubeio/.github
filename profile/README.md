@@ -5,6 +5,10 @@ Yii2 (2020), Yii3 (2026). Its front office is also ported to Node.js (NestJS) an
 administered with the PHP admin panel. The building blocks the CMS is made of are published on their own and are
 usable without it.
 
+To try it, start from a starter: [Yii3](https://github.com/blackcubeio/starter),
+[Slim](https://github.com/blackcubeio/slim-starter), [Laravel](https://github.com/blackcubeio/laravel-starter),
+[NestJS](https://github.com/blackcubeio/nestjs-starter) or [axum](https://github.com/blackcubeio/rust-starter).
+
 Website: [blackcube.io](https://www.blackcube.io)
 
 ## In short
@@ -53,8 +57,6 @@ admin panel.
 | GraphQL API | [graphql](https://github.com/blackcubeio/graphql) | | |
 | MCP server | [mcp](https://github.com/blackcubeio/mcp) | | |
 | Starter | [Yii3](https://github.com/blackcubeio/starter), [Slim](https://github.com/blackcubeio/slim-starter), [Laravel](https://github.com/blackcubeio/laravel-starter) | [NestJS](https://github.com/blackcubeio/nestjs-starter) | [axum](https://github.com/blackcubeio/rust-starter) |
-
-To try it, start from a starter.
 
 ## REST routes on Socket.IO
 
